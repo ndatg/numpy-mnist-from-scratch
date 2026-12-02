@@ -15,7 +15,8 @@ backpropagation derived on paper and implemented independently.
 |---|---|---|
 | 1 | loader, network, `feedforward`, `evaluate`, `SGD`, `update_mini_batch` | ✅ done, **95.1%** |
 | 2 | derive BP1–BP4, write own `backprop` | ✅ done, **95.35%** |
-| 3 | cross-entropy cost, regularization, weight initialization | ⏳ target ≥ 97% |
+| 3 | cross-entropy cost (`network2.py`) | ✅ done, **96.81%** with 100 hidden neurons |
+| 3 | regularization, weight initialization | ⏳ target ≥ 97% |
 
 ## Derivations
 
@@ -30,8 +31,11 @@ Backpropagation derived by hand on a small 2-2-1 network. Read in this order:
 
 ## Results
 
-All runs: `[784, 30, 10]`, 30 epochs, mini-batch 10, η = 3.0, accuracy on the
-10,000 test images after every epoch.
+Accuracy on the 10,000 test images after every epoch, 30 epochs, mini-batch 10.
+
+### Quadratic cost (`network.py`)
+
+All runs: `[784, 30, 10]`, η = 3.0.
 
 | Date | `backprop` | Epoch 1 | Best | Last |
 |---|---|---|---|---|
@@ -46,17 +50,37 @@ not a win. The own `backprop` also passes a gradient check against finite
 differences (max difference 2.3e-11 on a `[5, 4, 3, 2]` network). Two of three
 runs started slowly (~82% after epoch 1) — likely saturated sigmoid neurons,
 which chapter 3 addresses. "Best" is the best of 30 test-set evaluations, so it
-is optimistic; "Last" is the fairer number.
+is optimistic, "Last" is the fairer number.
 
-For reference: an untrained network scores 7–10% (random guessing);
+For reference: an untrained network scores 7–10% (random guessing),
 the book reports 95.42% for the same setup (best of three runs).
+
+### Cross-entropy cost (`network2.py`)
+
+All runs: `CrossEntropyCost`, η = 0.5.
+
+| Date | Network | Epoch 1 | Best | Last |
+|---|---|---|---|---|
+| 2026-12-03 | `[784, 30, 10]`, run 1 | 91.46% | 95.08% (epoch 26) | 94.76% |
+| 2026-12-03 | `[784, 30, 10]`, run 2 | 91.73% | 95.17% (epoch 18) | 94.86% |
+| 2026-12-03 | `[784, 30, 10]`, run 3 | 91.28% | **95.67%** (epoch 29) | 95.67% |
+| 2026-12-03 | `[784, 100, 10]` | 92.67% | **96.81%** (epoch 26) | 96.72% |
+
+The slow start is gone: after epoch 1 all three `[784, 30, 10]` runs are at
+91.3–91.7%, while two of the three quadratic runs were at about 82%. The final
+accuracy is in the same range as with the quadratic cost, so with this network
+the gain is in how fast it learns, not in where it ends up (the book reports
+95.49% vs 95.42%). With 100 hidden neurons the network reaches 96.81%
+(the book: 96.82%), but it stops improving after about epoch 8: it starts to
+overfit, which the next sections of chapter 3 address.
 
 ## Layout
 
 | File | Contents |
 |---|---|
-| `mnist_loader.py` | `MNISTLoader`: reads `data/mnist.pkl.gz` and returns three lists of `(x, y)` pairs; `one_hot` |
+| `mnist_loader.py` | `MNISTLoader`: reads `data/mnist.pkl.gz` and returns three lists of `(x, y)` pairs, `one_hot` |
 | `network.py` | `Network`: weights and biases, forward pass, accuracy, training with stochastic gradient descent, `backprop` (BP1–BP4) |
+| `network2.py` | `Network` with a choice of cost: `QuadraticCost` or `CrossEntropyCost` (default), only BP1 depends on the cost |
 | `BACKPROP.md` | step-by-step derivation of BP1–BP4 on a 2-2-1 network, the general vector form, and where each equation is in `backprop` |
 | `BACKPROP-CROSS-ENTROPY.md` | the same derivation with the cross-entropy cost: how BP1 changes and why BP2–BP4 do not |
 | `figures/` | the 2-2-1 network diagram: TikZ source and the SVG built from it |
@@ -95,6 +119,15 @@ import network
 training, validation, test = MNISTLoader().prepare_data()
 net = network.Network([784, 30, 10])
 net.SGD(training, 30, 10, 3.0, test)   # epochs, mini-batch size, eta, eval data
+```
+
+With the cross-entropy cost:
+
+```python
+import network2
+
+net = network2.Network([784, 30, 10], cost=network2.CrossEntropyCost)
+net.SGD(training, 30, 10, 0.5, test)
 ```
 
 ## References
