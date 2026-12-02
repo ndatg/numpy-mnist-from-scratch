@@ -37,12 +37,12 @@ Accuracy on the 10,000 test images after every epoch, 30 epochs, mini-batch 10.
 
 All runs: `[784, 30, 10]`, η = 3.0.
 
-| Date | `backprop` | Epoch 1 | Best | Last |
-|---|---|---|---|---|
-| 2026-09-26 | copied from the book | 90.94% | 95.10% (epoch 25) | 94.89% |
-| 2026-10-31 | own, run 1 | 82.05% | **95.35%** (epoch 28) | 94.95% |
-| 2026-10-31 | own, run 2 | 81.51% | 94.26% (epoch 27) | 94.19% |
-| 2026-10-31 | own, run 3 | 90.39% | 94.93% (epoch 27) | 94.88% |
+| `backprop` | Epoch 1 | Best | Last |
+|---|---|---|---|
+| copied from the book | 90.94% | 95.10% (epoch 25) | 94.89% |
+| own, run 1 | 82.05% | **95.35%** (epoch 28) | 94.95% |
+| own, run 2 | 81.51% | 94.26% (epoch 27) | 94.19% |
+| own, run 3 | 90.39% | 94.93% (epoch 27) | 94.88% |
 
 Runs differ by about one percentage point with the same code: only the random
 initial weights and the shuffling change. So own vs copied `backprop` is a tie,
@@ -59,12 +59,12 @@ the book reports 95.42% for the same setup (best of three runs).
 
 All runs: `CrossEntropyCost`, η = 0.5.
 
-| Date | Network | Epoch 1 | Best | Last |
-|---|---|---|---|---|
-| 2026-12-03 | `[784, 30, 10]`, run 1 | 91.46% | 95.08% (epoch 26) | 94.76% |
-| 2026-12-03 | `[784, 30, 10]`, run 2 | 91.73% | 95.17% (epoch 18) | 94.86% |
-| 2026-12-03 | `[784, 30, 10]`, run 3 | 91.28% | **95.67%** (epoch 29) | 95.67% |
-| 2026-12-03 | `[784, 100, 10]` | 92.67% | **96.81%** (epoch 26) | 96.72% |
+| Network | Epoch 1 | Best | Last |
+|---|---|---|---|
+| `[784, 30, 10]`, run 1 | 91.46% | 95.08% (epoch 26) | 94.76% |
+| `[784, 30, 10]`, run 2 | 91.73% | 95.17% (epoch 18) | 94.86% |
+| `[784, 30, 10]`, run 3 | 91.28% | **95.67%** (epoch 29) | 95.67% |
+| `[784, 100, 10]` | 92.67% | **96.81%** (epoch 26) | 96.72% |
 
 The slow start is gone: after epoch 1 all three `[784, 30, 10]` runs are at
 91.3–91.7%, while two of the three quadratic runs were at about 82%. The final
