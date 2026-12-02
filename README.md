@@ -17,6 +17,17 @@ backpropagation derived on paper and implemented independently.
 | 2 | derive BP1–BP4, write own `backprop` | ✅ done, **95.35%** |
 | 3 | cross-entropy cost, regularization, weight initialization | ⏳ target ≥ 97% |
 
+## Derivations
+
+Backpropagation derived by hand on a small 2-2-1 network. Read in this order:
+
+1. [Deriving backpropagation, step by step](BACKPROP.md): forward pass,
+   quadratic cost, the chain rule for one weight, then BP1–BP4 neuron by
+   neuron and in vector form, mapped to the lines of `backprop`.
+2. [Backpropagation with the cross-entropy cost](BACKPROP-CROSS-ENTROPY.md):
+   the same derivation with the cross-entropy cost. The factor $\sigma'(z^L)$
+   cancels in BP1, so $\delta^L = a^L - y$, BP2–BP4 stay the same.
+
 ## Results
 
 All runs: `[784, 30, 10]`, 30 epochs, mini-batch 10, η = 3.0, accuracy on the
@@ -47,6 +58,7 @@ the book reports 95.42% for the same setup (best of three runs).
 | `mnist_loader.py` | `MNISTLoader`: reads `data/mnist.pkl.gz` and returns three lists of `(x, y)` pairs; `one_hot` |
 | `network.py` | `Network`: weights and biases, forward pass, accuracy, training with stochastic gradient descent, `backprop` (BP1–BP4) |
 | `BACKPROP.md` | step-by-step derivation of BP1–BP4 on a 2-2-1 network, the general vector form, and where each equation is in `backprop` |
+| `BACKPROP-CROSS-ENTROPY.md` | the same derivation with the cross-entropy cost: how BP1 changes and why BP2–BP4 do not |
 | `figures/` | the 2-2-1 network diagram: TikZ source and the SVG built from it |
 | `data/` | put `mnist.pkl.gz` here (ignored by git) |
 
