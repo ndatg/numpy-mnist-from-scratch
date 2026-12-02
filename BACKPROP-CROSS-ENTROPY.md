@@ -260,6 +260,14 @@ vectors with one entry per neuron of layer $l$, $w^l$ is the matrix of weights
 into layer $l$ (entry $w^l_{jk}$ in row $j$, column $k$), $L$ is the output
 layer, $\odot$ is elementwise multiplication, and
 $\sigma'(z) = \sigma(z)\left(1 - \sigma(z)\right)$ is applied to every entry.
+With several output neurons, the cross-entropy cost sums over all of them:
+
+```math
+C = -\sum_j \left[\,y_j \ln\left(a^L_j\right) + (1 - y_j) \ln\left(1 - a^L_j\right)\right].
+```
+
+Each output neuron $j$ appears in only one term of this sum, so the
+derivation above holds for every one of them, which gives BP1 in vector form.
 
 <div align="center">
 
