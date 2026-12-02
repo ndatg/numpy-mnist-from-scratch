@@ -76,6 +76,22 @@ denominator, the leftover $1/1$ drops out.
 \frac{\partial z^2_1}{\partial w^2_{11}}
 ```
 
+Grouping the factors shows the structure that the general equations will
+use:
+
+```math
+\frac{\partial C}{\partial w^2_{11}} =
+\underbrace{
+\underbrace{\frac{\partial C}{\partial a^3_1} \cdot \frac{\partial a^3_1}{\partial z^3_1}}_{\delta^3}
+\cdot \frac{\partial z^3_1}{\partial a^2_1} \cdot \frac{\partial a^2_1}{\partial z^2_1}
+}_{\delta^2_1}
+\cdot \frac{\partial z^2_1}{\partial w^2_{11}}
+```
+
+The inner group is the error $\delta^3$ of the output neuron (BP1 below), the
+outer group is the error $\delta^2_1$ of the hidden neuron (BP2), and the last
+factor turns an error into a weight gradient (BP4).
+
 ## Derivatives of the chain rule terms
 
 ```math
