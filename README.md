@@ -46,6 +46,8 @@ the book reports 95.42% for the same setup (best of three runs).
 |---|---|
 | `mnist_loader.py` | `MNISTLoader`: reads `data/mnist.pkl.gz` and returns three lists of `(x, y)` pairs; `one_hot` |
 | `network.py` | `Network`: weights and biases, forward pass, accuracy, training with stochastic gradient descent, `backprop` (BP1–BP4) |
+| `BACKPROP.md` | step-by-step derivation of BP1–BP4 on a 2-2-1 network, the general vector form, and where each equation is in `backprop` |
+| `figures/` | the 2-2-1 network diagram: TikZ source and the SVG built from it |
 | `data/` | put `mnist.pkl.gz` here (ignored by git) |
 
 Data format — the contract between the loader and the network:

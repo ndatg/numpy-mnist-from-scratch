@@ -1,0 +1,48 @@
+% A 2-2-1 network: two inputs, two hidden neurons, one output.
+% w^l_{jk}: weight into neuron j of layer l from neuron k of layer l-1.
+% Build: pdflatex -output-directory=/tmp figures/network-2-2-1.tex && pdftocairo -svg /tmp/network-2-2-1.pdf figures/network-2-2-1-latex.svg
+\documentclass[border=0pt]{standalone}
+\usepackage{amsmath, graphicx, tikz}
+\usetikzlibrary{positioning, backgrounds}
+
+\definecolor{in1}{RGB}{240,140,20}   % everything leaving a^1_1
+\definecolor{in2}{RGB}{50,100,220}   % everything leaving a^1_2
+
+\begin{document}
+\scalebox{2.4}{% enlarge everything: the SVG comes out ~650 px wide
+\begin{tikzpicture}[
+    show background rectangle,
+    background rectangle/.style = {fill=white},
+    inner frame sep = 6pt,
+    neuron/.style = {circle, draw, thick, minimum size=1.1cm, inner sep=0pt},
+    wire/.style   = {densely dotted, thick},
+    layer/.style  = {font=\large},
+    tag/.style    = {->, densely dotted, shorten >=2pt},
+    wlabel/.style = {font=\small, fill=white, inner sep=1pt},
+  ]
+
+  % neurons
+  \node[neuron, draw=in1, text=in1] (a11) at (0,  1)    {$a^1_1$};
+  \node[neuron, draw=in2, text=in2] (a12) at (0, -1)    {$a^1_2$};
+  \node[neuron]                     (a21) at (4,  1)    {$a^2_1$};
+  \node[neuron]                     (a22) at (4, -1)    {$a^2_2$};
+  \node[neuron]                     (y)   at (8,  0)    {$a^3_1$};
+
+  % layer names
+  \foreach \n/\idx in {a11/1, a21/2, y/3} {
+    \node[layer, above=0.9cm of \n] (L\idx) {$L^{\idx}$};
+    \draw[tag] (L\idx) -- (\n);
+  }
+
+  % layer 1 -> layer 2
+  \draw[wire, in1] (a11) -- node[wlabel, pos=0.8, above] {$w^2_{11}$} (a21);
+  \draw[wire, in2] (a12) -- node[wlabel, pos=0.72, above left=1pt] {$w^2_{12}$} (a21);
+  \draw[wire, in1] (a11) -- node[wlabel, pos=0.72, below left=1pt] {$w^2_{21}$} (a22);
+  \draw[wire, in2] (a12) -- node[wlabel, pos=0.8, below] {$w^2_{22}$} (a22);
+
+  % layer 2 -> layer 3
+  \draw[wire] (a21) -- node[wlabel, pos=0.7, above right] {$w^3_{11}$} (y);
+  \draw[wire] (a22) -- node[wlabel, pos=0.7, below right] {$w^3_{12}$} (y);
+
+\end{tikzpicture}}
+\end{document}
