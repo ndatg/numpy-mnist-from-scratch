@@ -302,3 +302,55 @@ $\partial C / \partial w^l_{jk} = a^{l-1}_k \delta^l_j$.
 
 Only the BP1 line differs from the quadratic cost: the output error is
 $a^L - y$, with no `sigmoid_derivative` factor.
+
+## Why the cross-entropy works as a cost
+
+Averaged over all $n$ training inputs $x$, the cost is
+
+```math
+C = -\frac{1}{n} \sum_x \left[\,y \ln(a) + (1 - y) \ln(1 - a)\right],
+```
+
+where $a$ is the network's output for input $x$ and $y$ is the desired output.
+If the actual output $a$ is close to the desired output $y$ for all training
+inputs $x$, the cross-entropy is close to zero.
+
+If $y = 0$ and $a \approx 0$ for every $x$:
+
+```math
+C = -\frac{1}{n} \sum_x \left[\,y \ln(a) + (1 - y) \ln(1 - a)\right]
+= -\frac{1}{n} \sum_x \left[\,0 \ln(a) + (1 - 0) \ln(1 - a)\right]
+= -\frac{1}{n} \sum_x \ln(1 - a)
+\approx -\frac{1}{n} \sum_x \ln(1 - 0) = 0
+```
+
+If $y = 1$ and $a \approx 1$ for every $x$:
+
+```math
+C = -\frac{1}{n} \sum_x \left[\,y \ln(a) + (1 - y) \ln(1 - a)\right]
+= -\frac{1}{n} \sum_x \left[\,1 \ln(a) + (1 - 1) \ln(1 - a)\right]
+= -\frac{1}{n} \sum_x \ln(a)
+\approx -\frac{1}{n} \sum_x \ln(1) = 0
+```
+
+In general some inputs have $y = 0$ and others $y = 1$. Each term of the sum
+falls into one of the two cases above, so every term is close to zero, and
+so is $C$.
+
+> **Hint.** This property also holds for the quadratic cost. The advantage of the
+> cross-entropy is that, unlike the quadratic cost, it avoids the learning
+> slowdown: $\sigma'(z^L)$ cancels in BP1. For a weight into the output layer,
+> BP4 gives
+>
+> ```math
+> \frac{\partial C}{\partial w^3_{11}} = \delta^3 \cdot a^2_1 = \left(\sigma(z^3_1) - y\right) \cdot a^2_1,
+> ```
+>
+> so the rate at which it learns is controlled by $\sigma(z) - y$, the error in
+> the output: the larger the error, the faster the weight learns. Hidden
+> neurons still carry $\sigma'(z^l)$ in BP2, so the cross-entropy removes the
+> slowdown only at the output layer.
+
+> **Hint.** When should we use the cross-entropy instead of the quadratic
+> cost? In fact, the cross-entropy is nearly always the better choice, as long
+> as the output neurons are sigmoid neurons.
