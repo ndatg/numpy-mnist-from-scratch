@@ -104,27 +104,58 @@ class Network:
         return counter
 
 
-    def SGD(self, training_data, epochs, mini_batch_size, eta, test_data=None):
+    def SGD(self, training_data, epochs, mini_batch_size, eta,
+            evaluation_data=None,
+            monitor_training_cost=False,
+            monitor_training_accuracy=False,
+            monitor_evaluation_cost=False,
+            monitor_evaluation_accuracy=False):
         """Train with mini-batch stochastic gradient descent.
 
         training_data: list of (x, y) pairs, y one-hot (10, 1). A shallow copy
         is shuffled each epoch, so the caller's list keeps its order.
         Each epoch: shuffle, cut into mini-batches, one update_mini_batch per
-        batch (eta = learning rate). If test_data is given, print evaluate()
-        after every epoch (slower, but shows whether the net is learning).
+        batch (eta = learning rate).
+        evaluation_data: validation or test pairs, y an int label.
+        After every epoch, each monitor_* flag that is on computes one number
+        (cost or number of correct answers) on its data set, prints it and
+        appends it to its list (slower, but shows overfitting).
+        Returns (evaluation_cost, evaluation_accuracy, training_cost,
+        training_accuracy), one value per epoch, empty if not monitored.
         """
         training_data = list(training_data)
         training_data_len = len(training_data)
+
+        if evaluation_data:
+            evaluation_data = list(evaluation_data)
+            evaluation_data_len = len(evaluation_data)
+
+        training_cost, training_accuracy = [], []
+        evaluation_cost, evaluation_accuracy = [], []
 
         for epoch in range(epochs):
             random.shuffle(training_data)
             for i in range(0, training_data_len, mini_batch_size):
                 self.update_mini_batch(training_data[i:i + mini_batch_size], eta)
-            if test_data is not None:
-                print(f"Epoch {epoch}: {self.evaluate(test_data)} / {len(test_data)}")
-            else:
-                print(f"Epoch {epoch} finished")
-
+            print(f"Epoch {epoch} is complete")
+            if monitor_training_cost:
+                cost = self.total_cost(training_data)
+                training_cost.append(cost)
+                print(f"Cost on training data: {cost}")
+            if monitor_training_accuracy:
+                accuracy = self.accuracy(training_data, convert=True)
+                training_accuracy.append(accuracy)
+                print(f"Accuracy on training data: {accuracy} / {training_data_len}")
+            if evaluation_data and monitor_evaluation_cost:
+                cost = self.total_cost(evaluation_data, convert=True)
+                evaluation_cost.append(cost)
+                print(f"Cost on evaluation data: {cost}")
+            if evaluation_data and monitor_evaluation_accuracy:
+                accuracy = self.accuracy(evaluation_data)
+                evaluation_accuracy.append(accuracy)
+                print(f"Accuracy on evaluation data: {accuracy} / {evaluation_data_len}")
+        return evaluation_cost, evaluation_accuracy, \
+               training_cost, training_accuracy
 
     def update_mini_batch(self, batch, eta):
         """One gradient descent step on a mini-batch of (x, y) pairs.
@@ -182,6 +213,45 @@ class Network:
 
         return (nabla_b, nabla_w)
 
+
+    def total_cost(self, data, convert=False):
+        """Return the average cost over all (x, y) pairs in data.
+
+        cost.fn needs y one-hot (10, 1), like the output a.
+        convert=False: training data, y is already one-hot.
+        convert=True: validation or test data, y is an int label, so it is
+        turned into a one-hot column first.
+        No L2 regularization term (lmbda) yet.
+        """
+        cost = 0.0
+        data_len = len(data)
+        for x, y in data:
+            a = self.feedforward(x)
+            if convert:
+                y = convert_to_vector(y)
+            cost += (self.cost).fn(a, y) / data_len
+        return cost
+
+    def accuracy(self, data, convert=False):
+        """Return how many (x, y) pairs the network classifies correctly.
+
+        The answer is the index of the brightest output neuron (argmax),
+        compared with the digit in y.
+        convert=False: validation or test data, y is already an int label.
+        convert=True: training data, y is one-hot, so the digit is argmax(y).
+        The reverse of total_cost: each method converts y to what it needs.
+        """
+        if convert:
+            res = [(np.argmax(self.feedforward(x)), np.argmax(y)) for x, y in data]
+        else:
+            res = [(np.argmax(self.feedforward(x)), y) for x, y in data]
+        return sum(int(x == y) for x, y in res)
+
+def convert_to_vector(y):
+    """Return a one-hot (10, 1) column with 1.0 at index y (digit y)."""
+    res = np.zeros((10, 1))
+    res[y] = 1.0
+    return res
 
 def sigmoid(z):
     """Elementwise 1 / (1 + e^-z); works on numbers and numpy arrays."""
