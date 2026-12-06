@@ -81,7 +81,7 @@ overfit, which the next sections of chapter 3 address.
 | `src/mnist_loader.py` | `MNISTLoader`: reads `data/mnist.pkl.gz` and returns three lists of `(x, y)` pairs, `one_hot` |
 | `src/network.py` | `Network`: weights and biases, forward pass, accuracy, training with stochastic gradient descent, `backprop` (BP1–BP4) |
 | `src/network2.py` | `Network` with a choice of cost: `QuadraticCost` or `CrossEntropyCost` (default), only BP1 depends on the cost |
-| `figures/overfitting.py` | Nielsen's script for the overfitting plots, copied from his repository for reference |
+| `figures/overfitting.py` | Nielsen's overfitting script adapted to this code: trains on 1000 images, saves the results as JSON and the plots as PNG |
 | `docs/BACKPROP.md` | step-by-step derivation of BP1–BP4 on a 2-2-1 network, the general vector form, and where each equation is in `backprop` |
 | `docs/BACKPROP-CROSS-ENTROPY.md` | the same derivation with the cross-entropy cost: how BP1 changes and why BP2–BP4 do not |
 | `figures/` | the 2-2-1 network diagram: TikZ source and the SVG built from it |
@@ -102,7 +102,7 @@ Python 3.13, numpy.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install numpy
+pip install numpy matplotlib   # matplotlib only for figures/
 
 mkdir -p data
 curl -L -o data/mnist.pkl.gz \
