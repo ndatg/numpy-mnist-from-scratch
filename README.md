@@ -22,10 +22,10 @@ backpropagation derived on paper and implemented independently.
 
 Backpropagation derived by hand on a small 2-2-1 network. Read in this order:
 
-1. [Deriving backpropagation, step by step](BACKPROP.md): forward pass,
+1. [Deriving backpropagation, step by step](docs/BACKPROP.md): forward pass,
    quadratic cost, the chain rule for one weight, then BP1–BP4 neuron by
    neuron and in vector form, mapped to the lines of `backprop`.
-2. [Backpropagation with the cross-entropy cost](BACKPROP-CROSS-ENTROPY.md):
+2. [Backpropagation with the cross-entropy cost](docs/BACKPROP-CROSS-ENTROPY.md):
    the same derivation with the cross-entropy cost. The factor $\sigma'(z^L)$
    cancels in BP1, so $\delta^L = a^L - y$, BP2–BP4 stay the same.
 
@@ -78,11 +78,12 @@ overfit, which the next sections of chapter 3 address.
 
 | File | Contents |
 |---|---|
-| `mnist_loader.py` | `MNISTLoader`: reads `data/mnist.pkl.gz` and returns three lists of `(x, y)` pairs, `one_hot` |
-| `network.py` | `Network`: weights and biases, forward pass, accuracy, training with stochastic gradient descent, `backprop` (BP1–BP4) |
-| `network2.py` | `Network` with a choice of cost: `QuadraticCost` or `CrossEntropyCost` (default), only BP1 depends on the cost |
-| `BACKPROP.md` | step-by-step derivation of BP1–BP4 on a 2-2-1 network, the general vector form, and where each equation is in `backprop` |
-| `BACKPROP-CROSS-ENTROPY.md` | the same derivation with the cross-entropy cost: how BP1 changes and why BP2–BP4 do not |
+| `src/mnist_loader.py` | `MNISTLoader`: reads `data/mnist.pkl.gz` and returns three lists of `(x, y)` pairs, `one_hot` |
+| `src/network.py` | `Network`: weights and biases, forward pass, accuracy, training with stochastic gradient descent, `backprop` (BP1–BP4) |
+| `src/network2.py` | `Network` with a choice of cost: `QuadraticCost` or `CrossEntropyCost` (default), only BP1 depends on the cost |
+| `figures/overfitting.py` | Nielsen's script for the overfitting plots, copied from his repository for reference |
+| `docs/BACKPROP.md` | step-by-step derivation of BP1–BP4 on a 2-2-1 network, the general vector form, and where each equation is in `backprop` |
+| `docs/BACKPROP-CROSS-ENTROPY.md` | the same derivation with the cross-entropy cost: how BP1 changes and why BP2–BP4 do not |
 | `figures/` | the 2-2-1 network diagram: TikZ source and the SVG built from it |
 | `data/` | put `mnist.pkl.gz` here (ignored by git) |
 
@@ -105,12 +106,13 @@ pip install numpy
 
 mkdir -p data
 curl -L -o data/mnist.pkl.gz \
-  https://github.com/mnielsen/neural-networks-and-deep-learning/raw/master/data/mnist.pkl.gz
+  https://github.com/mnielsen/neural-networks-and-deep-learning/raw/72db53d750f571bef8804de4a52224e44dcab3a1/data/mnist.pkl.gz
 ```
 
 ## Usage
 
-From the project root, with `.venv` active:
+From the project root, with `.venv` active and `src/` on the import path
+(`PYTHONPATH=src python3`):
 
 ```python
 from mnist_loader import MNISTLoader
