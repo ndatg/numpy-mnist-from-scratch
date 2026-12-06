@@ -16,7 +16,8 @@ backpropagation derived on paper and implemented independently.
 | 1 | loader, network, `feedforward`, `evaluate`, `SGD`, `update_mini_batch` | ✅ done, **95.1%** |
 | 2 | derive BP1–BP4, write own `backprop` | ✅ done, **95.35%** |
 | 3 | cross-entropy cost (`network2.py`) | ✅ done, **96.81%** with 100 hidden neurons |
-| 3 | regularization, weight initialization | ⏳ target ≥ 97% |
+| 3 | L2 regularization | ✅ done, **97.89%** with 100 hidden neurons, 60 epochs |
+| 3 | weight initialization | ⏳ |
 
 ## Derivations
 
@@ -74,6 +75,32 @@ the gain is in how fast it learns, not in where it ends up (the book reports
 (the book: 96.82%), but it stops improving after about epoch 8: it starts to
 overfit, which the next sections of chapter 3 address.
 
+### Cross-entropy cost with L2 regularization (`network2.py`)
+
+All runs: `CrossEntropyCost`, λ = 5.0, trained on all 50,000 images
+(30 epochs unless noted).
+
+| Network | η | Epoch 1 | Best | Last |
+|---|---|---|---|---|
+| `[784, 30, 10]`, run 1 | 0.5 | 90.93% | 96.15% (epoch 20) | 95.77% |
+| `[784, 30, 10]`, run 2 | 0.5 | 92.10% | 96.27% (epoch 15) | 96.13% |
+| `[784, 30, 10]`, run 3 | 0.5 | 91.55% | **96.31%** (epoch 29) | 95.84% |
+| `[784, 100, 10]` | 0.5 | 92.81% | 97.64% (epoch 25) | 97.49% |
+| `[784, 100, 10]`, 60 epochs | 0.1 | 89.53% | **97.89%** (epoch 57) | 97.75% |
+
+With 30 hidden neurons all three regularized runs end above all three
+unregularized ones (best 96.15–96.31% vs 95.08–95.67%, the book: 96.49%).
+With 100 hidden neurons the overfitting seen above is gone: without
+regularization the network stopped improving after about epoch 8 at 96.8%,
+with it the accuracy keeps rising and passes 97% (milestone 1). The book
+reports 97.92% for the 60-epoch setup.
+
+On 1000 training images (`figures/overfitting.py`, 400 epochs) the effect is
+larger: test accuracy rises from 82.2% without regularization to 87.5% with
+λ = 0.1. The penalty scales with λ/n, so λ must be chosen for the size of the
+training set: λ = 5.0 on 1000 images is too strong (training accuracy drops to
+about 95%, test accuracy jumps by ±1 point from epoch to epoch).
+
 ## Layout
 
 | File | Contents |
@@ -129,7 +156,8 @@ With the cross-entropy cost:
 import network2
 
 net = network2.Network([784, 30, 10], cost=network2.CrossEntropyCost)
-net.SGD(training, 30, 10, 0.5, test)
+net.SGD(training, 30, 10, 0.5, lmbda=0.0, evaluation_data=test,
+        monitor_evaluation_accuracy=True)   # lmbda > 0 turns on L2 regularization
 ```
 
 ## References

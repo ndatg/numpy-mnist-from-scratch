@@ -13,14 +13,13 @@ Changes from the original:
   so the script runs from any directory;
 - plots are saved as PNG files next to the results file instead of
   plt.show(), so no display is needed;
-- lmbda is a stub: network2.SGD has no L2 regularization yet, so only
-  lmbda = 0.0 is accepted;
 - the overlay plot picks its y range from the data (the original fixed
   it to 90-100%, which hides an unregularized run at ~82%).
 
 Usage, from any directory, with .venv active:
 
     python figures/overfitting.py results.json 400
+    python figures/overfitting.py results.json 400 --lmbda 0.1
     python figures/overfitting.py results.json 400 --plot-only
 """
 
@@ -57,8 +56,7 @@ def main(filename, num_epochs,
     """``filename`` is the name of the file where the results will be
     stored.  ``num_epochs`` is the number of epochs to train for.
     ``training_set_size`` is the number of images to train on.
-    ``lmbda`` is the regularization parameter (a stub for now, must be
-    0.0).  The other parameters set the epochs at which to start
+    ``lmbda`` is the regularization parameter.  The other parameters set the epochs at which to start
     plotting on the x axis.
     """
     run_network(filename, num_epochs, training_set_size, lmbda)
@@ -77,9 +75,6 @@ def run_network(filename, num_epochs, training_set_size=1000, lmbda=0.0):
     to disk in large part because it's convenient not to have to
     ``run_network`` each time we want to make a plot (it's slow).
     """
-    if lmbda != 0.0:
-        raise NotImplementedError(
-            "network2.SGD has no L2 regularization yet, use lmbda=0.0")
     # Make results more easily reproducible
     random.seed(12345678)
     np.random.seed(12345678)
@@ -89,7 +84,7 @@ def run_network(filename, num_epochs, training_set_size=1000, lmbda=0.0):
     net.large_weight_initializer()
     test_cost, test_accuracy, training_cost, training_accuracy \
         = net.SGD(training_data[:training_set_size], num_epochs, 10, 0.5,
-                  evaluation_data=test_data,
+                  evaluation_data=test_data, lmbda=lmbda,
                   monitor_evaluation_cost=True,
                   monitor_evaluation_accuracy=True,
                   monitor_training_cost=True,
@@ -216,7 +211,7 @@ if __name__ == "__main__":
     parser.add_argument("--training-accuracy-xmin", type=int, default=0)
     parser.add_argument("--training-set-size", type=int, default=1000)
     parser.add_argument("--lmbda", type=float, default=0.0,
-                        help="regularization parameter (stub, must be 0.0)")
+                        help="L2 regularization parameter (suggest 0.1 for 1000 images)")
     parser.add_argument("--plot-only", action="store_true",
                         help="skip training, plot an existing results file")
     args = parser.parse_args()
