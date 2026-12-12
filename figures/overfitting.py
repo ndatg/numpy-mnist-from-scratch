@@ -6,6 +6,8 @@ Plot graphs to illustrate the problem of overfitting.
 
 Adapted from Michael Nielsen's fig/overfitting.py for this repository:
 https://github.com/mnielsen/neural-networks-and-deep-learning/blob/72db53d750f571bef8804de4a52224e44dcab3a1/fig/overfitting.py
+Original code Copyright (c) 2012-2022 Michael Nielsen, MIT License
+(full text in LICENSE).
 
 Changes from the original:
 - Python 3, command-line arguments instead of raw_input;

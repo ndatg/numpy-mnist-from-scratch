@@ -211,6 +211,11 @@ net.save("net.json")
 net = network2.load("net.json")
 ```
 
+## License
+
+MIT, see [LICENSE](LICENSE). `figures/overfitting.py` is adapted from
+Michael Nielsen's code, also MIT, with his copyright notice in LICENSE.
+
 ## References
 
 - Michael A. Nielsen, *Neural Networks and Deep Learning*, Determination Press, 2015.
