@@ -125,6 +125,23 @@ epochs: 97.77% vs 97.83%, one run each, so the 0.06-point gap is within run
 to run noise). This matches the book: the new initialization speeds up
 learning, it does not change where the network ends up.
 
+### Early stopping (`network2.py`)
+
+`SGD(..., early_stopping_n=n)` stops when the validation accuracy has not
+improved for n epochs. All runs: `[784, 30, 10]`, `CrossEntropyCost`, 1000
+training images, η = 0.5, λ = 0, at most 400 epochs, seeds 0, 1, 2 (the same
+seed gives the same run up to the stop).
+
+| n | Epochs run | Best validation accuracy | Test accuracy, final weights |
+|---|---|---|---|
+| 10 | 17 / 32 / 27 | 88.36 / 88.46 / 88.79% | 87.57% (mean) |
+| 20 | 45 / 42 / 37 | 88.43 / 88.46 / 88.79% | 87.53% (mean) |
+| 50 | 75 / 72 / 67 | 88.43 / 88.46 / 88.79% | 87.54% (mean) |
+
+n = 10 finds the same best accuracy as n = 50 in two runs of three and misses
+it by 0.07 points in one, with about a third of the epochs (25 vs 71 on
+average). Larger n finds nothing more: the accuracy plateaus by epoch 16–24.
+
 ## Layout
 
 | File | Contents |
