@@ -6,8 +6,12 @@ Michael Nielsen's
 [*Neural Networks and Deep Learning*](http://neuralnetworksanddeeplearning.com)
 — no PyTorch, no ready-made layers, so that every line is understood.
 
+**Result:** **97.94%** on the MNIST test set (best epoch, 97.87% after the
+last one) with a `[784, 100, 10]` network, cross-entropy cost, L2
+regularization and scaled weight initialization.
+
 **Goal (milestone 1):** own `network.py`, **≥ 97%** on the MNIST test set,
-backpropagation derived on paper and implemented independently.
+backpropagation derived on paper and implemented independently. ✅ Reached.
 
 ## Status
 
@@ -18,6 +22,7 @@ backpropagation derived on paper and implemented independently.
 | 3 | cross-entropy cost (`network2.py`) | ✅ done, **96.81%** with 100 hidden neurons |
 | 3 | L2 regularization | ✅ done, **97.89%** with 100 hidden neurons, 60 epochs |
 | 3 | weight initialization | ✅ done, **97.94%**, the same accuracy, reached faster |
+| 3 | early stopping | ✅ done, no-improvement-in-n on the validation data |
 
 ## Derivations
 
@@ -166,7 +171,7 @@ Data format — the contract between the loader and the network:
 
 ## Setup
 
-Python 3.13, numpy.
+Python 3.13, numpy 2.5 (tested with 3.13.5 and numpy 2.5.3), matplotlib 3.11 for `figures/`.
 
 ```bash
 python3 -m venv .venv
