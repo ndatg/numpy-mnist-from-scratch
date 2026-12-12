@@ -119,12 +119,13 @@ class Network:
 
 
     def SGD(self, training_data, epochs, mini_batch_size, eta,
-            lmbda = 0.0,
+            lmbda=0.0,
             evaluation_data=None,
             monitor_training_cost=False,
             monitor_training_accuracy=False,
             monitor_evaluation_cost=False,
-            monitor_evaluation_accuracy=False):
+            monitor_evaluation_accuracy=False,
+            early_stopping_n=0):
         """Train with mini-batch stochastic gradient descent.
 
         training_data: list of (x, y) pairs, y one-hot (10, 1). A shallow copy
@@ -138,8 +139,12 @@ class Network:
         After every epoch, each monitor_* flag that is on computes one number
         (cost or number of correct answers) on its data set, prints it and
         appends it to its list (slower, but shows overfitting).
+        early_stopping_n: stop when the accuracy on evaluation_data has not
+        improved for this many epochs in a row, 0 means no early stopping.
+        Needs evaluation_data, pass validation data, not test data.
         Returns (evaluation_cost, evaluation_accuracy, training_cost,
         training_accuracy), one value per epoch, empty if not monitored.
+        After early stopping the lists are shorter than epochs.
         """
         training_data = list(training_data)
         training_data_len = len(training_data)
@@ -150,6 +155,12 @@ class Network:
 
         training_cost, training_accuracy = [], []
         evaluation_cost, evaluation_accuracy = [], []
+
+        if early_stopping_n > 0 and not evaluation_data:
+            raise ValueError("early_stopping_n > 0 requires evaluation_data")
+
+        best_accuracy = 0
+        epochs_without_improvement = 0
 
         for epoch in range(epochs):
             random.shuffle(training_data)
@@ -168,10 +179,20 @@ class Network:
                 cost = self.total_cost(evaluation_data, lmbda, convert=True)
                 evaluation_cost.append(cost)
                 print(f"Cost on evaluation data: {cost}")
-            if evaluation_data and monitor_evaluation_accuracy:
+            if evaluation_data and (monitor_evaluation_accuracy or early_stopping_n > 0):
                 accuracy = self.accuracy(evaluation_data)
-                evaluation_accuracy.append(accuracy)
-                print(f"Accuracy on evaluation data: {accuracy} / {evaluation_data_len}")
+                if accuracy > best_accuracy:
+                    best_accuracy = accuracy
+                    epochs_without_improvement = 0
+                else:
+                    epochs_without_improvement += 1
+                if monitor_evaluation_accuracy:
+                    evaluation_accuracy.append(accuracy)
+                    print(f"Accuracy on evaluation data: {accuracy} / {evaluation_data_len}")
+                if early_stopping_n > 0 and epochs_without_improvement >= early_stopping_n:
+                    print(f"Early stopping at epoch {epoch}: no improvement in "
+                          f"{early_stopping_n} epochs, best {best_accuracy} / {evaluation_data_len}")
+                    break
         return evaluation_cost, evaluation_accuracy, \
                training_cost, training_accuracy
 
