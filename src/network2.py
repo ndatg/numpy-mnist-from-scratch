@@ -3,8 +3,10 @@
 Same network as network.py, but the cost is a parameter: QuadraticCost or
 CrossEntropyCost (Nielsen, ch. 3). Only the output error (BP1) depends on it.
 """
-import numpy as np
+import json
 import random
+
+import numpy as np
 
 
 class QuadraticCost(object):
@@ -268,6 +270,40 @@ class Network:
         else:
             res = [(np.argmax(self.feedforward(x)), y) for x, y in data]
         return sum(int(x == y) for x, y in res)
+
+
+    def save(self, filename):
+        """Save the network to a JSON file: sizes, weights, biases and cost.
+
+        numpy arrays are not JSON, so they are saved as nested lists, and
+        the cost class is saved by its name.
+        """
+        data = {
+            "sizes": self.sizes,
+            "weights": [w.tolist() for w in self.weights],
+            "biases": [b.tolist() for b in self.biases],
+            "cost": self.cost.__name__,
+        }
+        with open(filename, "w") as f:
+            json.dump(data, f)
+
+
+COSTS = {"QuadraticCost": QuadraticCost, "CrossEntropyCost": CrossEntropyCost}
+
+
+def load(filename):
+    """Load a network saved by Network.save and return it.
+
+    The cost name is looked up in COSTS, so the file can only name one of
+    the two cost classes. Weights and biases become numpy arrays again.
+    """
+    with open(filename) as f:
+        data = json.load(f)
+    net = Network(data["sizes"], cost=COSTS[data["cost"]])
+    net.weights = [np.array(w) for w in data["weights"]]
+    net.biases = [np.array(b) for b in data["biases"]]
+    return net
+
 
 def convert_to_vector(y):
     """Return a one-hot (10, 1) column with 1.0 at index y (digit y)."""
