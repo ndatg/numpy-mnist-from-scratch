@@ -253,8 +253,9 @@ class Network:
             if convert:
                 y = convert_to_vector(y)
             cost += (self.cost).fn(a, y) / data_len
-        cost += 0.5*(lmbda/data_len)*sum(np.linalg.norm(w)**2 for w in self.weights) # L2
+        cost += 0.5 * (lmbda / data_len) * sum(np.linalg.norm(w)**2 for w in self.weights) # L2
         return cost
+
 
     def accuracy(self, data, convert=False):
         """Return how many (x, y) pairs the network classifies correctly.
