@@ -29,6 +29,9 @@ Backpropagation derived by hand on a small 2-2-1 network. Read in this order:
 2. [Backpropagation with the cross-entropy cost](docs/BACKPROP-CROSS-ENTROPY.md):
    the same derivation with the cross-entropy cost. The factor $\sigma'(z^L)$
    cancels in BP1, so $\delta^L = a^L - y$, BP2–BP4 stay the same.
+3. [L2 regularization](docs/L2-REGULARIZATION.md): the penalty term in the cost,
+   its derivatives, and the weight decay factor $1 - \eta\lambda/n$ in the
+   gradient descent update.
 
 ## Results
 
@@ -111,6 +114,7 @@ about 95%, test accuracy jumps by ±1 point from epoch to epoch).
 | `figures/overfitting.py` | Nielsen's overfitting script adapted to this code: trains on 1000 images, saves the results as JSON and the plots as PNG |
 | `docs/BACKPROP.md` | step-by-step derivation of BP1–BP4 on a 2-2-1 network, the general vector form, and where each equation is in `backprop` |
 | `docs/BACKPROP-CROSS-ENTROPY.md` | the same derivation with the cross-entropy cost: how BP1 changes and why BP2–BP4 do not |
+| `docs/L2-REGULARIZATION.md` | L2 regularization: the regularized cost, its derivatives and the gradient descent update rules |
 | `figures/` | the 2-2-1 network diagram: TikZ source and the SVG built from it |
 | `data/` | put `mnist.pkl.gz` here (ignored by git) |
 
