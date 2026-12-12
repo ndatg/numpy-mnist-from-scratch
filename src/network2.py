@@ -59,22 +59,34 @@ class Network:
         """
         self.sizes = sizes
         self.num_layers = len(sizes)
-        self.large_weight_initializer()
+        self.default_weight_initializer()
         self.cost = cost
 
 
-    def large_weight_initializer(self):
-        """Fill weights and biases with standard normal values, mean 0, sd 1.
+    def default_weight_initializer(self):
+        """Fill weights and biases with random values, the weights made smaller.
 
-        Starts from empty lists, so calling it again re-creates the weights
-        instead of appending to the old ones.
+        Each weight is divided by sqrt(n_in), where n_in is the number of
+        inputs of its neuron. Then the sum z stays small, the sigmoid is not
+        saturated, and the neuron learns fast from the start. Biases are not
+        divided. This is the default.
         """
-        self.weights = []
-        self.biases = []
+        self.weights = [np.random.randn(n_out, n_in)/np.sqrt(n_in)
+                        for n_in, n_out in zip(self.sizes[:-1], self.sizes[1:])]
+        self.biases = [np.random.randn(n_out, 1)
+                       for n_out in self.sizes[1:]]
 
-        for n_in, n_out in zip(self.sizes[:-1], self.sizes[1:]):
-            self.weights.append(np.random.randn(n_out, n_in))
-            self.biases.append(np.random.randn(n_out, 1))
+
+    def large_weight_initializer(self):
+        """Fill weights and biases with random values, mean 0, sd 1.
+
+        The old initialization. With many inputs the sum z gets large, the
+        sigmoid is saturated, and the neuron learns slowly at first.
+        """
+        self.weights = [np.random.randn(n_out, n_in)
+                        for n_in, n_out in zip(self.sizes[:-1], self.sizes[1:])]
+        self.biases = [np.random.randn(n_out, 1)
+                       for n_out in self.sizes[1:]]
 
 
     def feedforward(self, a):
