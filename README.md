@@ -35,11 +35,11 @@ Backpropagation derived by hand on a small 2-2-1 network. Read in this order:
 
 ## Results
 
-Accuracy on the 10,000 test images after every epoch, 30 epochs, mini-batch 10.
+Accuracy on the 10,000 test images after every epoch, mini-batch 10.
 
 ### Quadratic cost (`network.py`)
 
-All runs: `[784, 30, 10]`, η = 3.0.
+All runs: `[784, 30, 10]`, η = 3.0, 30 epochs.
 
 | `backprop` | Epoch 1 | Best | Last |
 |---|---|---|---|
@@ -61,7 +61,7 @@ the book reports 95.42% for the same setup (best of three runs).
 
 ### Cross-entropy cost (`network2.py`)
 
-All runs: `CrossEntropyCost`, η = 0.5.
+All runs: `CrossEntropyCost`, η = 0.5, 30 epochs.
 
 | Network | Epoch 1 | Best | Last |
 |---|---|---|---|
@@ -80,16 +80,15 @@ overfit, which the next sections of chapter 3 address.
 
 ### Cross-entropy cost with L2 regularization (`network2.py`)
 
-All runs: `CrossEntropyCost`, λ = 5.0, trained on all 50,000 images
-(30 epochs unless noted).
+All runs: `CrossEntropyCost`, λ = 5.0, trained on all 50,000 images.
 
-| Network | η | Epoch 1 | Best | Last |
-|---|---|---|---|---|
-| `[784, 30, 10]`, run 1 | 0.5 | 90.93% | 96.15% (epoch 20) | 95.77% |
-| `[784, 30, 10]`, run 2 | 0.5 | 92.10% | 96.27% (epoch 15) | 96.13% |
-| `[784, 30, 10]`, run 3 | 0.5 | 91.55% | **96.31%** (epoch 29) | 95.84% |
-| `[784, 100, 10]` | 0.5 | 92.81% | 97.64% (epoch 25) | 97.49% |
-| `[784, 100, 10]`, 60 epochs | 0.1 | 89.53% | **97.89%** (epoch 57) | 97.75% |
+| Network | η | Epochs | Epoch 1 | Best | Last |
+|---|---|---|---|---|---|
+| `[784, 30, 10]`, run 1 | 0.5 | 30 | 90.93% | 96.15% (epoch 20) | 95.77% |
+| `[784, 30, 10]`, run 2 | 0.5 | 30 | 92.10% | 96.27% (epoch 15) | 96.13% |
+| `[784, 30, 10]`, run 3 | 0.5 | 30 | 91.55% | **96.31%** (epoch 29) | 95.84% |
+| `[784, 100, 10]` | 0.5 | 30 | 92.81% | 97.64% (epoch 25) | 97.49% |
+| `[784, 100, 10]` | 0.1 | 60 | 89.53% | **97.89%** (epoch 57) | 97.75% |
 
 With 30 hidden neurons all three regularized runs end above all three
 unregularized ones (best 96.15–96.31% vs 95.08–95.67%, the book: 96.49%).
