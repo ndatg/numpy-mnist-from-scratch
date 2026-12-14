@@ -157,6 +157,7 @@ average). Larger n finds nothing more: the accuracy plateaus by epoch 16–24.
 | `src/mnist_loader.py` | `MNISTLoader`: reads `data/mnist.pkl.gz` and returns three lists of `(x, y)` pairs, `one_hot` |
 | `src/network.py` | `Network`: weights and biases, forward pass, accuracy, training with stochastic gradient descent, `backprop` (BP1–BP4) |
 | `src/network2.py` | `Network` with a choice of cost: `QuadraticCost` or `CrossEntropyCost` (default), only BP1 depends on the cost, two weight initializations, L2 regularization, `save` and `load` |
+| `src/network2_dropout.py` | the same `Network` as `network2.py` plus inverted dropout on the hidden layers (`SGD(..., dropout=0.5)`), `dropout=0.0` trains exactly like `network2.py` |
 | `figures/overfitting.py` | Nielsen's overfitting script adapted to this code: trains on 1000 images, saves the results as JSON and the plots as PNG |
 | `docs/BACKPROP.md` | step-by-step derivation of BP1–BP4 on a 2-2-1 network, the general vector form, and where each equation is in `backprop` |
 | `docs/BACKPROP-CROSS-ENTROPY.md` | the same derivation with the cross-entropy cost: how BP1 changes and why BP2–BP4 do not |
