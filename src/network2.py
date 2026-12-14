@@ -97,22 +97,6 @@ class Network:
             a = sigmoid(w @ a + b)
         return a
 
-    def evaluate(self, test_data):
-        """Return how many (x, y) pairs the network classifies correctly.
-
-        The answer is the index of the brightest output neuron (argmax).
-        y must be an int label, so use test or validation data, not training.
-        """
-        counter = 0
-
-        for x, y in test_data:
-            output = self.feedforward(x)
-            output_answer = np.argmax(output)
-            if output_answer == y:
-                counter += 1
-
-        return counter
-
     def SGD(self, training_data, epochs, mini_batch_size, eta,
             lmbda=0.0,
             evaluation_data=None,
@@ -273,17 +257,22 @@ class Network:
     def accuracy(self, data, convert=False):
         """Return how many (x, y) pairs the network classifies correctly.
 
-        The answer is the index of the brightest output neuron (argmax),
-        compared with the digit in y.
+        The network's answer is the index of the brightest output neuron
+        (argmax), compared with the digit in y.
         convert=False: validation or test data, y is already an int label.
         convert=True: training data, y is one-hot, so the digit is argmax(y).
-        The reverse of total_cost: each method converts y to what it needs.
+        convert means the opposite in total_cost: the cost needs y one-hot,
+        the comparison here needs y as an int, so each method converts only
+        the data that is not in its form yet.
         """
-        if convert:
-            res = [(np.argmax(self.feedforward(x)), np.argmax(y)) for x, y in data]
-        else:
-            res = [(np.argmax(self.feedforward(x)), y) for x, y in data]
-        return sum(int(x == y) for x, y in res)
+        counter = 0
+        for x, y in data:
+            predicted_y = np.argmax(self.feedforward(x))
+            if convert:
+                y = np.argmax(y)
+            if predicted_y == y:
+                counter += 1
+        return counter
 
     def save(self, filename):
         """Save the network to a JSON file: sizes, weights, biases and cost.
