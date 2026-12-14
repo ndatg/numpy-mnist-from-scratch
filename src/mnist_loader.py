@@ -2,6 +2,7 @@
 import gzip, pickle
 import numpy as np
 
+
 class MNISTLoader:
     """Reads the MNIST pickle and prepares training/validation/test splits."""
 
@@ -40,6 +41,7 @@ class MNISTLoader:
 
         self.prepared_data = tuple(res)
         return self.prepared_data
+
 
 def one_hot(y):
     """Return a (10, 1) column with 1.0 at index y and 0.0 elsewhere."""

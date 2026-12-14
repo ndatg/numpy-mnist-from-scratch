@@ -2,6 +2,7 @@
 import numpy as np
 import random
 
+
 class Network:
     """Fully connected network: weights and biases for every non-input layer."""
 
@@ -20,7 +21,6 @@ class Network:
             self.weights.append(np.random.randn(n_out, n_in))
             self.biases.append(np.random.randn(n_out, 1))
 
-
     def feedforward(self, a):
         """Pass a column a of shape (sizes[0], 1) through all layers.
 
@@ -29,7 +29,6 @@ class Network:
         for w, b in zip(self.weights, self.biases):
             a = sigmoid(w @ a + b)
         return a
-
 
     def evaluate(self, test_data):
         """Return how many (x, y) pairs the network classifies correctly.
@@ -47,7 +46,6 @@ class Network:
 
         return counter
 
-
     def cost_derivative(self, output_activations, y):
         """Return dC/da = a - y: the signed error of every output neuron.
 
@@ -55,7 +53,6 @@ class Network:
         Both arguments are (10, 1) columns; y is one-hot. Used by backprop.
         """
         return (output_activations-y)
-
 
     def SGD(self, training_data, epochs, mini_batch_size, eta, test_data=None):
         """Train with mini-batch stochastic gradient descent.
@@ -78,7 +75,6 @@ class Network:
             else:
                 print(f"Epoch {epoch} finished")
 
-
     def update_mini_batch(self, batch, eta):
         """One gradient descent step on a mini-batch of (x, y) pairs.
 
@@ -100,7 +96,6 @@ class Network:
 
         self.weights = [w - factor * nw for w, nw in zip(self.weights, nabla_w)]
         self.biases = [b - factor * nb for b, nb in zip(self.biases, nabla_b)]
-
 
     def backprop(self, x, y):
         """Return (nabla_b, nabla_w): the gradient of C_x for one pair (x, y).
@@ -138,6 +133,7 @@ class Network:
 def sigmoid(z):
     """Elementwise 1 / (1 + e^-z); works on numbers and numpy arrays."""
     return 1/(1 + np.exp(-z))
+
 
 def sigmoid_derivative(z):
     """Elementwise sigma'(z) = sigma(z) * (1 - sigma(z)); used by backprop."""
