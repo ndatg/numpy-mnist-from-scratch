@@ -6,9 +6,15 @@ Michael Nielsen's
 [*Neural Networks and Deep Learning*](http://neuralnetworksanddeeplearning.com)
 — no PyTorch, no ready-made layers, so that every line is understood.
 
-**Result:** **97.94%** on the MNIST test set (best epoch, 97.87% after the
-last one) with a `[784, 100, 10]` network, cross-entropy cost, L2
-regularization and scaled weight initialization.
+**Result:** **98.25%** on the MNIST test set after the last epoch (98.19%
+mean of the last ten, best epoch 98.29%) with a `[784, 400, 10]` network,
+cross-entropy cost, L2 regularization and scaled weight initialization.
+With 100 hidden neurons: 97.94%.
+
+**Demo:** draw a digit in the browser and watch the trained network answer,
+every neuron shaded by its activation:
+[mnist-draw-digit-demo](https://github.com/ndatg/mnist-draw-digit-demo)
+([live page](https://ndatg.github.io/mnist-draw-digit-demo/)).
 
 **Goal (milestone 1):** own `network.py`, **≥ 97%** on the MNIST test set,
 backpropagation derived on paper and implemented independently. ✅ Reached.
@@ -23,6 +29,8 @@ backpropagation derived on paper and implemented independently. ✅ Reached.
 | 3 | L2 regularization | ✅ done, **97.89%** with 100 hidden neurons, 60 epochs |
 | 3 | weight initialization | ✅ done, **97.94%**, the same accuracy, reached faster |
 | 3 | early stopping | ✅ done, no-improvement-in-n on the validation data |
+| 3 | dropout (`network2_dropout.py`) | ✅ done, no gain on top of L2 with λ = 5 |
+| 3 | wider hidden layer, 400 neurons | ✅ done, **98.25%** |
 
 ## Derivations
 
@@ -150,6 +158,48 @@ n = 10 finds the same best accuracy as n = 50 in two runs of three and misses
 it by 0.07 points in one, with about a third of the epochs (25 vs 71 on
 average). Larger n finds nothing more: the accuracy plateaus by epoch 16–24.
 
+### Dropout and a wider hidden layer (`network2_dropout.py`)
+
+Dropout switches off each hidden neuron with probability p on every training
+example and scales the rest by 1/(1 − p) (inverted dropout), so the network is
+used unchanged at test time. All runs: `CrossEntropyCost`,
+`default_weight_initializer`, η = 0.1, λ = 5.0, mini-batch 10, 60 epochs,
+seed 0, one run each. "Training" is the accuracy on the first 10,000 training
+images after the last epoch.
+
+| Network | Dropout p | Training | Best | Last | Mean of last 10 |
+|---|---|---|---|---|---|
+| `[784, 100, 10]` | 0 | 99.46% | 97.93% (epoch 51) | 97.88% | 97.85% |
+| `[784, 100, 10]` | 0.5 | 97.47% | 96.89% (epoch 59) | 96.81% | 96.78% |
+| `[784, 400, 10]` | 0.5 | 98.67% | 97.77% (epoch 58) | 97.77% | 97.73% |
+| `[784, 400, 10]` | 0 | 99.65% | **98.29%** (epoch 49) | **98.25%** | **98.19%** |
+
+<div align="center">
+
+![Test and training accuracy per epoch of [784, 400, 10] with and without dropout](figures/dropout-400-hidden.svg)
+
+</div>
+
+With dropout (orange) both curves sit lower than without it (blue): the
+dashed training curve ends a full point lower (98.67% vs 99.65%), and the
+test curve follows it down (97.77% vs 98.25%). Dropout keeps the network
+from fitting the training data, but here it had no overfitting to remove
+that L2 had not already removed.
+
+- **A wider layer helps.** 400 hidden neurons instead of 100, with the same
+  λ, add 0.34 points (mean of the last ten epochs), about 34 more test images.
+- **Dropout on top of L2 hurts here.** At both widths dropout narrows the gap
+  between training and test accuracy (1.6 → 0.7 points with 100 neurons), but
+  by lowering both. With 400 neurons it loses 0.46 points to the same network
+  without dropout. The network underfits: two regularizers at once (λ = 5 and
+  p = 0.5) are too strong.
+- **What the paper did differently.** Hinton et al. (2012) used dropout
+  without L2, with a max-norm constraint on the weights instead, and much
+  larger networks.
+
+One seed per row, so differences of about 0.1 point are within run to run
+noise. Larger ones are likely real but not confirmed with more seeds.
+
 ## Layout
 
 | File | Contents |
@@ -163,7 +213,7 @@ average). Larger n finds nothing more: the accuracy plateaus by epoch 16–24.
 | `docs/BACKPROP-CROSS-ENTROPY.md` | the same derivation with the cross-entropy cost: how BP1 changes and why BP2–BP4 do not |
 | `docs/L2-REGULARIZATION.md` | L2 regularization: the regularized cost, its derivatives and the gradient descent update rules |
 | `docs/L1-REGULARIZATION.md` | L1 regularization: the same derivation with $\lvert w \rvert$, and a comparison with L2 |
-| `figures/` | the 2-2-1 network diagram: TikZ source and the SVG built from it. `abs-derivative.py` draws $\lvert w \rvert$ and its derivative for the L1 notes |
+| `figures/` | the 2-2-1 network diagram: TikZ source and the SVG built from it. `abs-derivative.py` draws $\lvert w \rvert$ and its derivative for the L1 notes. `dropout-400-hidden.py` plots the two 400-neuron runs from `dropout-400-hidden.csv` |
 | `data/` | put `mnist.pkl.gz` here (ignored by git) |
 
 Data format — the contract between the loader and the network:
