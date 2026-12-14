@@ -37,6 +37,9 @@ Backpropagation derived by hand on a small 2-2-1 network. Read in this order:
 3. [L2 regularization](docs/L2-REGULARIZATION.md): the penalty term in the cost,
    its derivatives, and the weight decay factor $1 - \eta\lambda/n$ in the
    gradient descent update.
+4. [L1 regularization](docs/L1-REGULARIZATION.md): the same steps with the
+   penalty $|w|$, the update that pulls every weight towards zero by a fixed
+   $\eta\lambda/n$, and how it differs from L2.
 
 ## Results
 
@@ -158,7 +161,8 @@ average). Larger n finds nothing more: the accuracy plateaus by epoch 16–24.
 | `docs/BACKPROP.md` | step-by-step derivation of BP1–BP4 on a 2-2-1 network, the general vector form, and where each equation is in `backprop` |
 | `docs/BACKPROP-CROSS-ENTROPY.md` | the same derivation with the cross-entropy cost: how BP1 changes and why BP2–BP4 do not |
 | `docs/L2-REGULARIZATION.md` | L2 regularization: the regularized cost, its derivatives and the gradient descent update rules |
-| `figures/` | the 2-2-1 network diagram: TikZ source and the SVG built from it |
+| `docs/L1-REGULARIZATION.md` | L1 regularization: the same derivation with $\lvert w \rvert$, and a comparison with L2 |
+| `figures/` | the 2-2-1 network diagram: TikZ source and the SVG built from it. `abs-derivative.py` draws $\lvert w \rvert$ and its derivative for the L1 notes |
 | `data/` | put `mnist.pkl.gz` here (ignored by git) |
 
 Data format — the contract between the loader and the network:
