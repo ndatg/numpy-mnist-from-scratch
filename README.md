@@ -48,6 +48,10 @@ Backpropagation derived by hand on a small 2-2-1 network. Read in this order:
 4. [L1 regularization](docs/L1-REGULARIZATION.md): the same steps with the
    penalty $|w|$, the update that pulls every weight towards zero by a fixed
    $\eta\lambda/n$, and how it differs from L2.
+5. [Dropout](docs/DROPOUT.md): switching off random hidden neurons on every
+   training example, the mask and the division by $q = 1 - p$ in the forward
+   pass, the extra factor in BP2, and why the full network is used unchanged
+   at test time.
 
 ## Results
 
@@ -77,6 +81,7 @@ book: [docs/RESULTS.md](docs/RESULTS.md).
 | `docs/BACKPROP-CROSS-ENTROPY.md` | the same derivation with the cross-entropy cost: how BP1 changes and why BP2–BP4 do not |
 | `docs/L2-REGULARIZATION.md` | L2 regularization: the regularized cost, its derivatives and the gradient descent update rules |
 | `docs/L1-REGULARIZATION.md` | L1 regularization: the same derivation with $\lvert w \rvert$, and a comparison with L2 |
+| `docs/DROPOUT.md` | dropout: the mask in the forward pass, the change in BP2, the network at test time |
 | `docs/RESULTS.md` | every measured run: settings, accuracy per run, comparison with the book |
 | `figures/` | the 2-2-1 network diagram: TikZ source and the SVG built from it. `abs-derivative.py` draws $\lvert w \rvert$ and its derivative for the L1 notes. `dropout-400-hidden.py` plots the two 400-neuron runs from `dropout-400-hidden.csv` |
 | `data/` | put `mnist.pkl.gz` here (ignored by git) |
