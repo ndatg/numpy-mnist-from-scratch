@@ -64,7 +64,6 @@ class Network:
         self.default_weight_initializer()
         self.cost = cost
 
-
     def default_weight_initializer(self):
         """Fill weights and biases with random values, the weights made smaller.
 
@@ -78,7 +77,6 @@ class Network:
         self.biases = [np.random.randn(n_out, 1)
                        for n_out in self.sizes[1:]]
 
-
     def large_weight_initializer(self):
         """Fill weights and biases with random values, mean 0, sd 1.
 
@@ -90,7 +88,6 @@ class Network:
         self.biases = [np.random.randn(n_out, 1)
                        for n_out in self.sizes[1:]]
 
-
     def feedforward(self, a):
         """Pass a column a of shape (sizes[0], 1) through all layers.
 
@@ -99,7 +96,6 @@ class Network:
         for w, b in zip(self.weights, self.biases):
             a = sigmoid(w @ a + b)
         return a
-
 
     def evaluate(self, test_data):
         """Return how many (x, y) pairs the network classifies correctly.
@@ -116,7 +112,6 @@ class Network:
                 counter += 1
 
         return counter
-
 
     def SGD(self, training_data, epochs, mini_batch_size, eta,
             lmbda=0.0,
@@ -222,7 +217,6 @@ class Network:
         self.weights = [(1 - eta * lmbda / n) * w - factor * nw for w, nw in zip(self.weights, nabla_w)]
         self.biases = [b - factor * nb for b, nb in zip(self.biases, nabla_b)]
 
-
     def backprop(self, x, y):
         """Return (nabla_b, nabla_w): the gradient of C_x for one pair (x, y).
 
@@ -256,7 +250,6 @@ class Network:
 
         return (nabla_b, nabla_w)
 
-
     def total_cost(self, data, lmbda, convert=False):
         """Return the average cost over all (x, y) pairs in data.
 
@@ -277,7 +270,6 @@ class Network:
         cost += 0.5 * (lmbda / data_len) * sum(np.linalg.norm(w)**2 for w in self.weights) # L2
         return cost
 
-
     def accuracy(self, data, convert=False):
         """Return how many (x, y) pairs the network classifies correctly.
 
@@ -292,7 +284,6 @@ class Network:
         else:
             res = [(np.argmax(self.feedforward(x)), y) for x, y in data]
         return sum(int(x == y) for x, y in res)
-
 
     def save(self, filename):
         """Save the network to a JSON file: sizes, weights, biases and cost.
@@ -333,9 +324,11 @@ def convert_to_vector(y):
     res[y] = 1.0
     return res
 
+
 def sigmoid(z):
     """Elementwise 1 / (1 + e^-z); works on numbers and numpy arrays."""
     return 1/(1 + np.exp(-z))
+
 
 def sigmoid_derivative(z):
     """Elementwise sigma'(z) = sigma(z) * (1 - sigma(z)); used by backprop."""
