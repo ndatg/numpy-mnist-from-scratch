@@ -53,6 +53,10 @@ Backpropagation derived by hand on a small 2-2-1 network. Read in this order:
    training example, the mask and the division by $q = 1 - p$ in the forward
    pass, the extra factor in BP2, and why the full network is used unchanged
    at test time.
+6. [Backpropagation with softmax and the log-likelihood cost](docs/LIKELIHOOD-SOFTMAX.md):
+   the same derivation on a 2-2-2 network with a softmax output layer. Every
+   output depends on every $z^L_j$, so the chain rule gets a second path, and
+   the output error is again $\delta^L = a^L - y$, BP2–BP4 stay the same.
 
 ## Results
 
@@ -84,6 +88,7 @@ book: [docs/RESULTS.md](docs/RESULTS.md).
 | `docs/L2-REGULARIZATION.md` | L2 regularization: the regularized cost, its derivatives and the gradient descent update rules |
 | `docs/L1-REGULARIZATION.md` | L1 regularization: the same derivation with $\lvert w \rvert$, and a comparison with L2 |
 | `docs/DROPOUT.md` | dropout: the mask in the forward pass, the change in BP2, the network at test time |
+| `docs/LIKELIHOOD-SOFTMAX.md` | the same derivation with a softmax output layer and the log-likelihood cost on a 2-2-2 network: the derivative of softmax, how BP1 changes and why BP2–BP4 do not |
 | `docs/RESULTS.md` | every measured run: settings, accuracy per run, comparison with the book |
 | `figures/` | the 2-2-1 network diagram: TikZ source and the SVG built from it. `abs-derivative.py` draws $\lvert w \rvert$ and its derivative for the L1 notes. `dropout-400-hidden.py` plots the two 400-neuron runs from `dropout-400-hidden.csv` |
 | `data/` | put `mnist.pkl.gz` here (ignored by git) |
