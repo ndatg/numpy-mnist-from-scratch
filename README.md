@@ -31,6 +31,7 @@ backpropagation derived on paper and implemented independently. ✅ Reached.
 | 3 | early stopping | ✅ done, no-improvement-in-n on the validation data |
 | 3 | dropout (`network2_dropout.py`) | ✅ done, no gain on top of L2 with λ = 5 |
 | 3 | wider hidden layer, 400 neurons | ✅ done, **98.25%** |
+| 3 | softmax output and log-likelihood cost (`network2_likelihood.py`) | ✅ done, **98.05%** with 100 hidden neurons, the same as cross-entropy within run to run noise |
 
 ## Derivations
 
@@ -76,6 +77,7 @@ book: [docs/RESULTS.md](docs/RESULTS.md).
 | `src/network.py` | `Network`: weights and biases, forward pass, accuracy, training with stochastic gradient descent, `backprop` (BP1–BP4) |
 | `src/network2.py` | `Network` with a choice of cost: `QuadraticCost` or `CrossEntropyCost` (default), only BP1 depends on the cost, two weight initializations, L2 regularization, `save` and `load` |
 | `src/network2_dropout.py` | the same `Network` as `network2.py` plus inverted dropout on the hidden layers (`SGD(..., dropout=0.5)`), `dropout=0.0` trains exactly like `network2.py` |
+| `src/network2_likelihood.py` | `network2.py` with a third cost, `LikelihoodCost` ($-\ln a_y$). Each cost class also sets the output layer activation: softmax for `LikelihoodCost`, sigmoid for the other two |
 | `figures/overfitting.py` | Nielsen's overfitting script adapted to this code: trains on 1000 images, saves the results as JSON and the plots as PNG |
 | `docs/BACKPROP.md` | step-by-step derivation of BP1–BP4 on a 2-2-1 network, the general vector form, and where each equation is in `backprop` |
 | `docs/BACKPROP-CROSS-ENTROPY.md` | the same derivation with the cross-entropy cost: how BP1 changes and why BP2–BP4 do not |

@@ -152,3 +152,27 @@ that L2 had not already removed.
 
 One seed per row, so differences of about 0.1 point are within run to run
 noise. Larger ones are likely real but not confirmed with more seeds.
+
+## Softmax output and the log-likelihood cost (`network2_likelihood.py`)
+
+The output layer computes softmax instead of the sigmoid: $a_j = e^{z_j} / \sum_k e^{z_k}$,
+so the ten outputs are positive and sum to 1, one probability per digit. The
+cost is the log-likelihood $C = -\ln a_y$, where $y$ is the correct digit. The
+output error is again $\delta^L = a^L - y$, as with the cross-entropy cost, and
+BP2–BP4 do not change. The hidden layer stays sigmoid.
+
+Both runs: `[784, 100, 10]`, `default_weight_initializer`, η = 0.1,
+λ = 5.0, mini-batch 10, 60 epochs, seed 0. The same seed gives the same
+initial weights and the same order of mini-batches, so only the output layer
+and the cost differ. "Training" is the accuracy on the first 10,000 training
+images after the last epoch.
+
+| Output layer and cost | Training | Best | Last | Mean of last 10 |
+|---|---|---|---|---|
+| sigmoid, cross-entropy | 99.46% | 97.93% (epoch 51) | 97.88% | 97.85% |
+| softmax, log-likelihood | 99.54% | **98.05%** (epoch 58) | **97.97%** | **97.94%** |
+
+Softmax with the log-likelihood cost is 0.09 points ahead on the mean of the
+last ten epochs, less than the epoch to epoch spread within one run
+(97.80–98.05% over the last ten). With one seed per row this is a tie, as in
+the book. What softmax adds is outputs that can be read as probabilities.
