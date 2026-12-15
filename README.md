@@ -31,7 +31,7 @@ backpropagation derived on paper and implemented independently. ✅ Reached.
 | 3 | early stopping | ✅ done, no-improvement-in-n on the validation data |
 | 3 | dropout (`network2_dropout.py`) | ✅ done, no gain on top of L2 with λ = 5 |
 | 3 | wider hidden layer, 400 neurons | ✅ done, **98.25%** |
-| 3 | softmax output and log-likelihood cost (`network2_likelihood.py`) | ✅ done, **98.05%** with 100 hidden neurons, the same as cross-entropy within run to run noise |
+| 3 | softmax output and log-likelihood cost (`network2_log_likelihood.py`) | ✅ done, **98.05%** with 100 hidden neurons, the same as cross-entropy within run to run noise |
 
 ## Derivations
 
@@ -53,7 +53,7 @@ Backpropagation derived by hand on a small 2-2-1 network. Read in this order:
    training example, the mask and the division by $q = 1 - p$ in the forward
    pass, the extra factor in BP2, and why the full network is used unchanged
    at test time.
-6. [Backpropagation with softmax and the log-likelihood cost](docs/LIKELIHOOD-SOFTMAX.md):
+6. [Backpropagation with softmax and the log-likelihood cost](docs/LOG-LIKELIHOOD-SOFTMAX.md):
    the same derivation on a 2-2-2 network with a softmax output layer. Every
    output depends on every $z^L_j$, so the chain rule gets a second path, and
    the output error is again $\delta^L = a^L - y$, BP2–BP4 stay the same.
@@ -81,14 +81,14 @@ book: [docs/RESULTS.md](docs/RESULTS.md).
 | `src/network.py` | `Network`: weights and biases, forward pass, accuracy, training with stochastic gradient descent, `backprop` (BP1–BP4) |
 | `src/network2.py` | `Network` with a choice of cost: `QuadraticCost` or `CrossEntropyCost` (default), only BP1 depends on the cost, two weight initializations, L2 regularization, `save` and `load` |
 | `src/network2_dropout.py` | the same `Network` as `network2.py` plus inverted dropout on the hidden layers (`SGD(..., dropout=0.5)`), `dropout=0.0` trains exactly like `network2.py` |
-| `src/network2_likelihood.py` | `network2.py` with a third cost, `LikelihoodCost` ($-\ln a_y$). Each cost class also sets the output layer activation: softmax for `LikelihoodCost`, sigmoid for the other two |
+| `src/network2_log_likelihood.py` | `network2.py` with a third cost, `LogLikelihoodCost` ($-\ln a_y$). Each cost class also sets the output layer activation: softmax for `LogLikelihoodCost`, sigmoid for the other two |
 | `figures/overfitting.py` | Nielsen's overfitting script adapted to this code: trains on 1000 images, saves the results as JSON and the plots as PNG |
 | `docs/BACKPROP.md` | step-by-step derivation of BP1–BP4 on a 2-2-1 network, the general vector form, and where each equation is in `backprop` |
 | `docs/BACKPROP-CROSS-ENTROPY.md` | the same derivation with the cross-entropy cost: how BP1 changes and why BP2–BP4 do not |
 | `docs/L2-REGULARIZATION.md` | L2 regularization: the regularized cost, its derivatives and the gradient descent update rules |
 | `docs/L1-REGULARIZATION.md` | L1 regularization: the same derivation with $\lvert w \rvert$, and a comparison with L2 |
 | `docs/DROPOUT.md` | dropout: the mask in the forward pass, the change in BP2, the network at test time |
-| `docs/LIKELIHOOD-SOFTMAX.md` | the same derivation with a softmax output layer and the log-likelihood cost on a 2-2-2 network: the derivative of softmax, how BP1 changes and why BP2–BP4 do not |
+| `docs/LOG-LIKELIHOOD-SOFTMAX.md` | the same derivation with a softmax output layer and the log-likelihood cost on a 2-2-2 network: the derivative of softmax, how BP1 changes and why BP2–BP4 do not |
 | `docs/RESULTS.md` | every measured run: settings, accuracy per run, comparison with the book |
 | `figures/` | the 2-2-1 network diagram: TikZ source and the SVG built from it. `abs-derivative.py` draws $\lvert w \rvert$ and its derivative for the L1 notes. `dropout-400-hidden.py` plots the two 400-neuron runs from `dropout-400-hidden.csv` |
 | `data/` | put `mnist.pkl.gz` here (ignored by git) |

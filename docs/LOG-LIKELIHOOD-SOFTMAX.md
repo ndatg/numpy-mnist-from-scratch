@@ -355,10 +355,10 @@ $\sigma'(z^l)$, because the hidden layers are sigmoid.
 
 <div align="center">
 
-| Step | In `network2_likelihood.py` |
+| Step | In `network2_log_likelihood.py` |
 |---|---|
-| softmax output | `activations.append((self.cost).output_activation(z))`, `LikelihoodCost.output_activation` returns `softmax(z)` |
-| BP1 | `delta = (self.cost).delta(zs[-1], activations[-1], y)`, `LikelihoodCost.delta` returns `a - y` |
+| softmax output | `activations.append((self.cost).output_activation(z))`, `LogLikelihoodCost.output_activation` returns `softmax(z)` |
+| BP1 | `delta = (self.cost).delta(zs[-1], activations[-1], y)`, `LogLikelihoodCost.delta` returns `a - y` |
 | BP2 | `delta = np.dot(self.weights[-l+1].T, delta) * sigmoid_derivative(zs[-l])` |
 | BP3 | `nabla_b[-l] = delta * 1` |
 | BP4 | `nabla_w[-l] = np.dot(delta, activations[-l-1].T)` |
@@ -407,4 +407,4 @@ the wrong classes.
 >
 > After the shift the largest exponent is $e^0 = 1$, so nothing overflows,
 > and the sum is at least 1, so it is never 0. This is what `softmax` in
-> `network2_likelihood.py` does.
+> `network2_log_likelihood.py` does.

@@ -1,9 +1,9 @@
 """A feedforward network with a choice of cost function (Nielsen, ch. 3).
 
 Same network as network.py, but the cost is a parameter: QuadraticCost,
-CrossEntropyCost or LikelihoodCost. The hidden layers are always sigmoid.
+CrossEntropyCost or LogLikelihoodCost. The hidden layers are always sigmoid.
 The cost class sets the output layer activation (sigmoid, or softmax for
-LikelihoodCost) and the output error (BP1). BP2-BP4 do not depend on it.
+LogLikelihoodCost) and the output error (BP1). BP2-BP4 do not depend on it.
 """
 import json
 import random
@@ -69,7 +69,7 @@ class CrossEntropyCost(object):
         return sigmoid(z)
 
 
-class LikelihoodCost(object):
+class LogLikelihoodCost(object):
     """C = -ln(a_y), y the correct digit: only its output neuron counts."""
 
     @staticmethod
@@ -112,7 +112,7 @@ class Network:
         weights[i] has shape (n_out, n_in): one row per neuron of the next layer.
         biases[i] has shape (n_out, 1). The input layer has no biases.
         cost is a class, not an instance: QuadraticCost, CrossEntropyCost
-        or LikelihoodCost. It also sets the output layer activation.
+        or LogLikelihoodCost. It also sets the output layer activation.
         """
         self.sizes = sizes
         self.num_layers = len(sizes)
@@ -362,7 +362,7 @@ class Network:
 COSTS = {
     "QuadraticCost": QuadraticCost,
     "CrossEntropyCost": CrossEntropyCost,
-    "LikelihoodCost": LikelihoodCost
+    "LogLikelihoodCost": LogLikelihoodCost
 }
 
 

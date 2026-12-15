@@ -153,7 +153,7 @@ that L2 had not already removed.
 One seed per row, so differences of about 0.1 point are within run to run
 noise. Larger ones are likely real but not confirmed with more seeds.
 
-## Softmax output and the log-likelihood cost (`network2_likelihood.py`)
+## Softmax output and the log-likelihood cost (`network2_log_likelihood.py`)
 
 The output layer computes softmax instead of the sigmoid: $a_j = e^{z_j} / \sum_k e^{z_k}$,
 so the ten outputs are positive and sum to 1, one probability per digit. The
